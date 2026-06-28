@@ -1,0 +1,953 @@
+/* ----------------------------------------------------
+   COZY KAWAII PIXEL ART DESIGN SYSTEM
+   ---------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=VT323&display=swap');
+
+:root {
+  --font-pixel: 'VT323', monospace;
+  --font-round: 'Fredoka', sans-serif;
+
+  /* Cozy Kawaii Pastel Palette */
+  --bg-app: #faf5e6; /* Soft warm cream */
+  --color-border: #332c25; /* Cozy warm chocolate brown */
+  
+  /* Accent Pastels */
+  --color-yellow: #f9e076; /* Target color */
+  --color-pink: #ffd1d7; /* Pastel pink */
+  --color-blue: #bfe8ff; /* Pastel blue */
+  --color-mint: #c3f0ca; /* Pastel mint */
+  --color-purple: #e5d4ff; /* Pastel purple */
+  --color-orange: #ffe3c2; /* Pastel orange */
+
+  /* Retro OS window color themes */
+  --win-header-bg: #ffd1d7; /* Default pink titlebar */
+  --win-header-text: #332c25;
+  --win-body-bg: #ffffff;
+
+  --shadow-retro: 4px 4px 0px var(--color-border);
+  --shadow-retro-small: 2px 2px 0px var(--color-border);
+  --shadow-retro-pressed: 1px 1px 0px var(--color-border);
+  --shadow-inset: inset 2px 2px 0px rgba(0,0,0,0.05);
+
+  --radius-pixel: 0px; /* Sharp retro look */
+  --radius-cute: 8px; /* Slightly rounded cozy look */
+
+  --transition-cute: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ----------------------------------------------------
+   GENERAL RULES & BASE LAYOUT
+   ---------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-round);
+  background-color: var(--bg-app);
+  color: var(--color-border);
+  padding: 0;
+  overflow-x: hidden;
+  line-height: 1.4;
+  /* Pixel art rendering optimizations */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* App Wrapper */
+.app-layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Header Styling - Styled like a cute retro website banner */
+.app-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 20px;
+  background: var(--color-yellow);
+  border: 3px solid var(--color-border);
+  box-shadow: var(--shadow-retro);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Diagonal stripes background for header to feel extra retro/arcade */
+.app-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(255, 255, 255, 0.2) 10px,
+    rgba(255, 255, 255, 0.2) 20px
+  );
+  pointer-events: none;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 1;
+}
+
+.mascot-container {
+  width: 72px;
+  height: 72px;
+  border: 3px solid var(--color-border);
+  background: white;
+  border-radius: var(--radius-cute);
+  overflow: hidden;
+  box-shadow: var(--shadow-retro-small);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mascot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.header-brand h1 {
+  font-family: var(--font-pixel);
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: var(--color-border);
+  text-shadow: 4px 4px 0px white;
+}
+
+.header-tagline {
+  font-size: 1rem;
+  color: var(--color-border);
+  font-weight: 500;
+  background: white;
+  padding: 4px 12px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-cute);
+  box-shadow: var(--shadow-retro-small);
+  z-index: 1;
+}
+
+/* ----------------------------------------------------
+   COZY RETRO WINDOW CONTAINER
+   ---------------------------------------------------- */
+.retro-window {
+  background: var(--win-body-bg);
+  border: 3px solid var(--color-border);
+  box-shadow: var(--shadow-retro);
+  border-radius: var(--radius-cute);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Retro Window Titlebar */
+.window-titlebar {
+  background: var(--win-header-bg);
+  color: var(--win-header-text);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--color-border);
+  font-family: var(--font-pixel);
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+  font-weight: bold;
+}
+
+.window-title-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.window-icon {
+  font-size: 1.15rem;
+}
+
+.window-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.win-btn {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border);
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 1px 1px 0px var(--color-border);
+  font-family: monospace;
+}
+
+.win-btn:active {
+  box-shadow: none;
+  transform: translate(1px, 1px);
+}
+
+.win-btn.close:hover {
+  background: #ffccd5;
+}
+
+/* ----------------------------------------------------
+   CONTAINER & GRID LAYOUT
+   ---------------------------------------------------- */
+.container {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.form-section {
+  position: sticky;
+  top: 30px;
+}
+
+.notes-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Window bodies */
+.window-body {
+  padding: 20px;
+}
+
+/* ----------------------------------------------------
+   NOTE FORM STYLING
+   ---------------------------------------------------- */
+.note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-family: var(--font-pixel);
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 0.03em;
+  color: var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.baslık,
+textarea,
+.category-select {
+  font-family: var(--font-round);
+  font-size: 0.95rem;
+  color: var(--color-border);
+  background: #fffdf5; /* Warm soft yellow-white */
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-cute);
+  padding: 10px 12px;
+  outline: none;
+  box-shadow: var(--shadow-inset);
+  transition: var(--transition-cute);
+}
+
+.baslık:focus,
+textarea:focus,
+.category-select:focus {
+  background: white;
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-inset), 3px 3px 0px var(--color-pink);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.category-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23332c25'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 14px;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+/* Retro buttons */
+.submit-btn,
+.cancel-btn,
+.reset-filters-btn {
+  font-family: var(--font-pixel);
+  font-size: 1.3rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  padding: 10px 20px;
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-cute);
+  cursor: pointer;
+  box-shadow: var(--shadow-retro-small);
+  transition: var(--transition-cute);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.submit-btn {
+  background: var(--color-yellow);
+  color: var(--color-border);
+  flex: 2;
+}
+
+.submit-btn:hover {
+  background: #ffe985;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--color-border);
+}
+
+.submit-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.cancel-btn {
+  background: #f1ebd9;
+  color: var(--color-border);
+  flex: 1;
+}
+
+.cancel-btn:hover {
+  background: #e4dcc7;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--color-border);
+}
+
+.cancel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* Form Action Buttons */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+/* ----------------------------------------------------
+   SEARCH & FILTER BAR
+   ---------------------------------------------------- */
+.search-bar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: var(--radius-cute);
+}
+
+.search-row {
+  display: flex;
+  gap: 12px;
+}
+
+.search-input-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-border);
+  pointer-events: none;
+}
+
+.search-input-wrapper .search-input {
+  width: 100%;
+  padding-left: 38px;
+  padding-right: 36px;
+}
+
+.clear-search-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--color-border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  transition: var(--transition-cute);
+}
+
+.clear-search-btn:hover {
+  background: var(--color-pink);
+}
+
+.filter-fav-btn {
+  background: white;
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-cute);
+  color: var(--color-border);
+  font-family: var(--font-pixel);
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 0 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-retro-small);
+  transition: var(--transition-cute);
+}
+
+.filter-fav-btn:hover {
+  background: #fffbeb;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--color-border);
+}
+
+.filter-fav-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.filter-fav-btn.active {
+  background: var(--color-orange);
+  color: var(--color-border);
+  border-color: var(--color-border);
+}
+
+/* Category pills filtering */
+.category-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.filter-label {
+  font-family: var(--font-pixel);
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--color-border);
+  white-space: nowrap;
+}
+
+.category-pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+/* Custom scrollbar for category pills overflow */
+.category-pills::-webkit-scrollbar {
+  height: 6px;
+}
+
+.category-pills::-webkit-scrollbar-track {
+  background: #f1ebd9;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-round);
+}
+
+.category-pills::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-round);
+}
+
+.category-pill {
+  background: white;
+  border: 2px solid var(--color-border);
+  color: var(--color-border);
+  font-family: var(--font-round);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-round);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--shadow-retro-small);
+  transition: var(--transition-cute);
+}
+
+.category-pill:hover {
+  background: var(--bg-app);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--color-border);
+}
+
+.category-pill:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.category-pill.active {
+  background: var(--color-pink);
+  color: var(--color-border);
+  box-shadow: 1px 1px 0px var(--color-border);
+  transform: translate(1px, 1px);
+}
+
+/* ----------------------------------------------------
+   NOTES HEADER & GRID
+   ---------------------------------------------------- */
+.notes-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid var(--color-border);
+  padding-bottom: 8px;
+}
+
+.notes-header-row h2 {
+  font-family: var(--font-pixel);
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notes-count {
+  font-size: 1.2rem;
+  color: var(--color-border);
+  background: white;
+  padding: 2px 8px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-cute);
+  box-shadow: var(--shadow-retro-small);
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 24px;
+  list-style: none;
+}
+
+/* ----------------------------------------------------
+   NOTE CARD STYLING (MINI RETRO WINDOWS)
+   ---------------------------------------------------- */
+.note-card {
+  height: 270px;
+  display: flex;
+  flex-direction: column;
+}
+
+.note-card.favorite {
+  /* Cute highlight color for favorite card headers */
+  --win-header-bg: #ffe3c2; 
+}
+
+/* Card Body (Titles & Contents) */
+.note-card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.note-title {
+  font-family: var(--font-round);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note-content {
+  font-family: var(--font-round);
+  font-size: 0.9rem;
+  color: #4a4035;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Card Header elements */
+.category-badge {
+  font-family: var(--font-pixel);
+  font-size: 1.05rem;
+  font-weight: bold;
+  padding: 2px 10px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-cute);
+}
+
+.category-badge.cat-personal {
+  background: var(--color-mint);
+  color: var(--color-border);
+}
+
+.category-badge.cat-work {
+  background: var(--color-blue);
+  color: var(--color-border);
+}
+
+.category-badge.cat-ideas {
+  background: var(--color-yellow);
+  color: var(--color-border);
+}
+
+.category-badge.cat-tasks {
+  background: var(--color-pink);
+  color: var(--color-border);
+}
+
+.category-badge.cat-other {
+  background: var(--color-purple);
+  color: var(--color-border);
+}
+
+.category-badge.cat-general {
+  background: var(--color-general-bg);
+  color: var(--color-border);
+}
+
+/* Star Button Toggler */
+.favorite-btn {
+  background: none;
+  border: none;
+  color: var(--color-border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  transition: var(--transition-cute);
+}
+
+.favorite-btn:hover {
+  transform: scale(1.2);
+}
+
+.star-icon {
+  transition: var(--transition-cute);
+  filter: drop-shadow(1px 1px 0px var(--color-border));
+}
+
+/* Card Footer */
+.note-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 3px solid var(--color-border);
+  padding: 10px 14px;
+  background: #fbfbfa;
+  margin-top: auto;
+}
+
+.note-date {
+  font-family: var(--font-pixel);
+  font-size: 1.1rem;
+  color: var(--color-border);
+  font-weight: bold;
+}
+
+/* Card Actions Menu (Mini flat 3D buttons) */
+.note-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.note-actions button {
+  background: white;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-cute);
+  color: var(--color-border);
+  font-family: var(--font-pixel);
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 4px 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: var(--shadow-retro-small);
+  transition: var(--transition-cute);
+}
+
+.note-actions button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0px var(--color-border);
+}
+
+.note-actions button:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.note-actions .edit-btn:hover {
+  background: var(--color-blue);
+}
+
+.note-actions .delete-btn:hover {
+  background: var(--color-pink);
+}
+
+/* ----------------------------------------------------
+   EMPTY STATE & LOADING SPINNER
+   ---------------------------------------------------- */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  border: 3px dashed var(--color-border);
+  border-radius: var(--radius-cute);
+  background: white;
+  color: var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-retro);
+}
+
+.empty-state h3 {
+  font-family: var(--font-pixel);
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.empty-state p {
+  font-size: 0.95rem;
+  max-width: 340px;
+}
+
+.reset-filters-btn {
+  margin-top: 10px;
+}
+
+/* Spinner Loader */
+.loading-spinner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 16px;
+  color: var(--color-border);
+}
+
+/* Pixel loading star spinner */
+.spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid #fffdf5;
+  border-top-color: var(--color-yellow);
+  border-right-color: var(--color-pink);
+  border-bottom-color: var(--color-blue);
+  border-radius: 50%;
+  animation: spin 1s steps(8) infinite; /* Steps animation to look pixelated! */
+  box-shadow: var(--shadow-retro-small);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ----------------------------------------------------
+   RETRO TOAST ALERTS (SYSTEM DIALOG POPUPS)
+   ---------------------------------------------------- */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 9999;
+  max-width: 380px;
+  width: calc(100% - 48px);
+}
+
+.toast {
+  background: white;
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-cute);
+  box-shadow: 6px 6px 0px var(--color-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Overwrite window colors for toast headers based on types */
+.toast.success {
+  --win-header-bg: var(--color-mint);
+}
+
+.toast.error {
+  --win-header-bg: var(--color-pink);
+}
+
+.toast.info {
+  --win-header-bg: var(--color-blue);
+}
+
+.toast-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: white;
+}
+
+.toast-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--win-header-bg);
+  border: 2px solid var(--color-border);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-cute);
+  box-shadow: var(--shadow-retro-small);
+}
+
+.toast-message {
+  font-family: var(--font-round);
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--color-border);
+}
+
+.toast-close-btn {
+  background: none;
+  border: none;
+  color: var(--color-border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  transition: var(--transition-cute);
+}
+
+.toast-close-btn:hover {
+  transform: scale(1.2);
+}
+
+/* Toast animations */
+.toast.enter {
+  animation: slideInPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.toast.exit {
+  animation: fadeOutPop 0.25s ease-in forwards;
+}
+
+@keyframes slideInPop {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeOutPop {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ----------------------------------------------------
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+   ---------------------------------------------------- */
+@media (max-width: 992px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .form-section {
+    position: static;
+  }
+}
+
+@media (max-width: 576px) {
+  .app-layout {
+    padding: 24px 12px;
+  }
+
+  .header-brand h1 {
+    font-size: 2.6rem;
+  }
+
+  .search-row {
+    flex-direction: column;
+  }
+
+  .filter-fav-btn {
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toast-container {
+    bottom: 12px;
+    right: 12px;
+    width: calc(100% - 24px);
+  }
+}
