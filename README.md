@@ -1,21 +1,12 @@
-# 🌸 Noteify - Cozy Kawaii Pixel-Art Not Defteri
+# 🌸 Noteify - Not Defteri
 
-Noteify, retro masaüstü pencerelerinden (Windows 95 / Classic macOS) esinlenen sevimli ve sıcak piksel sanatı temasına sahip, tam donanımlı (fullstack) bir not alma uygulamasıdır. 
+Noteify tam donanımlı (fullstack) bir not alma uygulamasıdır. 
 
 Uygulamanın hem frontend hem de backend mimarisi tamamen **modüler (yarı bağımsız)** bir yapıya sahip olacak şekilde yeniden tasarlanmıştır.
 
 ---
 
-## 💻 Önizleme & Görsel Tema
-
-Uygulama; yumuşak pastel tonlar, 3D piksel düğmeler, retro başlık çubukları, sevimli kategori etiketleri ve özel animasyonlu sistem uyarı kutuları içeren özel bir arayüz tasarımına sahiptir:
-*   **Renk Paleti**: Krem (`#faf5e6`), Sıcak Gold (`#f9e076`), Pastel Pembe (`#ffd1d7`), Pastel Mavi (`#bfe8ff`) ve çikolata konturları (`#332c25`).
-*   **Yazı Tipleri**: Pencereler ve kodlar için `VT323` (piksel), not okuma ve form girişleri için sevimli `Fredoka` (yuvarlatılmış).
-*   **Maskot**: Başlıkta yer alan sevimli uyuyan piksel kedi illüstrasyonu.
-
----
-
-## ✨ Özellikler
+##  Özellikler
 
 1.  **Gelişmiş Arama**: Notların başlıklarında veya içeriklerinde eş zamanlı kelime bazlı canlı arama.
 2.  **Kategori Yönetimi**: Notları *Kişisel*, *İş*, *Fikirler*, *Yapılacaklar* veya kullanıcıya özel oluşturulabilen sınırsız kategoriler ile etiketleme ve filtreleme.
@@ -25,7 +16,7 @@ Uygulama; yumuşak pastel tonlar, 3D piksel düğmeler, retro başlık çubuklar
 
 ---
 
-## 🛠️ Mimari Yapı
+##  Mimari Yapı
 
 Uygulama, profesyonel standartlara uygun olarak katmanlı mimariyle (Separation of Concerns) kurgulanmıştır:
 
@@ -46,7 +37,7 @@ Frontend tarafı servis odaklı bileşen mimarisine ayrılmıştır:
 
 ---
 
-## 📂 Dosya Düzeni
+##  Dosya Düzeni
 
 ```text
 note-app-fullstack/
@@ -70,7 +61,7 @@ note-app-fullstack/
 
 ---
 
-## 🚀 Kurulum ve Çalıştırma
+## Kurulum ve Çalıştırma
 
 Projeyi yerel bilgisayarınızda çalıştırmak için aşağıdaki adımları takip edin:
 
@@ -110,6 +101,3 @@ React uygulaması otomatik olarak tarayıcınızda **http://localhost:3000** adr
 
 ---
 
-## 📝 Lisans
-
-Bu proje **MIT Lisansı** altında lisanslanmıştır.
